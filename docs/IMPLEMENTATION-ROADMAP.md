@@ -81,3 +81,8 @@ Documentation-only changes may proceed. Production, credentials, personal data, 
 | Date | Result |
 |---|---|
 | 2026-12-14 | Baseline created; project-specific status NOT ASSESSED pending evidence-based audit |
+
+
+## Security remediation register
+
+See the canonical [Security Remediation Roadmap](SECURITY-REMEDIATION-ROADMAP.md) for QR-SEC-001, QR-SEC-002 and QR-QA-001. All remain OPEN; no code or production configuration was changed.
