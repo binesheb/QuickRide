@@ -86,3 +86,10 @@ Documentation-only changes may proceed. Production, credentials, personal data, 
 ## Security remediation register
 
 See the canonical [Security Remediation Roadmap](SECURITY-REMEDIATION-ROADMAP.md) for QR-SEC-001, QR-SEC-002 and QR-QA-001. All remain OPEN; no code or production configuration was changed.
+
+
+## Deployment lifecycle review — 2026-12-25
+
+DEPLOY-DOC-001: documented clean main fast-forward, npm ci against both committed lockfiles, actual frontend lint/build, backend test placeholder limitation. Docs reviewed against manifests. No npm install/startup run.
+
+Status: FIXED—UNVERIFIED for runtime/code items until the acceptance tests pass; documentation changes and static checks only verified. Reviewer: automated maintenance. No production execution or destructive operations.
