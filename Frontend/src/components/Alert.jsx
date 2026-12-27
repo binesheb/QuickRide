@@ -13,11 +13,12 @@ export const Alert = ({ heading, text, isVisible, onClose, type }) => {
     useEffect(() => {
         if (isVisible) {
             setShouldRender(true);
-            setTimeout(() => setIsAnimating(true), 10);
-        } else {
-            setIsAnimating(false);
-            setTimeout(() => setShouldRender(false), 300);
+            const timer = setTimeout(() => setIsAnimating(true), 10);
+            return () => clearTimeout(timer);
         }
+        setIsAnimating(false);
+        const timer = setTimeout(() => setShouldRender(false), 300);
+        return () => clearTimeout(timer);
     }, [isVisible]);
 
     if (!shouldRender) return null;
