@@ -9,6 +9,12 @@ const getFare = async (pickup, destination) => {
   }
 
   const distanceTime = await mapService.getDistanceTime(pickup, destination);
+  const distance = distanceTime?.distance?.value;
+  const duration = distanceTime?.duration?.value;
+  if (!Number.isFinite(distance) || distance < 0 ||
+      !Number.isFinite(duration) || duration < 0) {
+    throw new Error("Unable to calculate fare from the route");
+  }
 
   const baseFare = {
     auto: 30,
@@ -31,18 +37,18 @@ const getFare = async (pickup, destination) => {
   const fare = {
     auto: Math.round(
       baseFare.auto +
-        (distanceTime.distance.value / 1000) * perKmRate.auto +
-        (distanceTime.duration.value / 60) * perMinuteRate.auto
+        (distance / 1000) * perKmRate.auto +
+        (duration / 60) * perMinuteRate.auto
     ),
     car: Math.round(
       baseFare.car +
-        (distanceTime.distance.value / 1000) * perKmRate.car +
-        (distanceTime.duration.value / 60) * perMinuteRate.car
+        (distance / 1000) * perKmRate.car +
+        (duration / 60) * perMinuteRate.car
     ),
     bike: Math.round(
       baseFare.bike +
-        (distanceTime.distance.value / 1000) * perKmRate.bike +
-        (distanceTime.duration.value / 60) * perMinuteRate.bike
+        (distance / 1000) * perKmRate.bike +
+        (duration / 60) * perMinuteRate.bike
     ),
   };
 
