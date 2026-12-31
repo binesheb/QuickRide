@@ -21,10 +21,10 @@
 - **Remediation:** Add distributed per-account and per-source throttling, progressive delay, abuse monitoring and registration controls; account lockout must not create trivial denial of service.
 - **Verification:** automated tests enforce thresholds across workers; successful login and account recovery remain usable; proxy IP handling is trusted and spoof-resistant.
 
-## QR-QA-001 — Medium — backend has no executable test suite
-- **Status:** OPEN
+## QR-QA-001 — Medium — backend test coverage incomplete
+- **Status:** PARTIALLY IMPLEMENTED (QR-QA-001A verified; broader gates open)
 - **Confidence:** High.
-- **Evidence:** `Backend/package.json` defines `test` as an echo of “Error: no test specified” followed by exit code 1.
+- **Evidence:** the previous placeholder has been replaced by `node --test` for fare validation; broader backend coverage remains incomplete.
 - **Impact:** Authentication, authorization, ride state, payment/booking flows, location handling and data access changes have no standard backend test gate.
 - **Mapping:** NIST SSDF PW.8; secure SDLC verification gate.
 - **Remediation:** Establish unit and integration tests for auth/session, route authorization, input validation, ride state transitions, location privacy and failure cases; wire them into CI.
@@ -32,3 +32,9 @@
 
 ## Review limitations
 The full frontend, all backend routes, JWT generation/expiry, password reset lifecycle, socket authorization, dependency lockfiles and production proxy were not exhaustively reviewed. Do not treat this as a complete security assessment.
+
+## QR-QA-001A — Fare input validation and first real backend regression gate (2027-01-01)
+
+Verified source `5f4d0b6fa76cf2dab2eefbfcc07394c487987873`: reject absent, nonnumeric, negative and nonfinite route distance/duration before fare calculation and ride creation. Valid zero measurements and the existing tariffs, rounding and persistence fields are unchanged. The offline test harness executes the actual service with explicit synthetic map/model dependencies, never contacting a real Maps API or database. [Backend tests 53029789866](https://github.com/binesheb/QuickRide/actions/runs/53029789866) succeeded on Node 24.24.0: 12 tests passed, zero failed, including 9 invalid-route cases and no synthetic ride creation on rejection. The test entry point is `cd Backend && npm test`; a lightweight read-only CI workflow runs on relevant source changes.
+
+QR-QA-001 remains partially implemented: real authentication/session and route authorization tests, ride state/concurrency, location privacy, socket identity and room authorization, integration with actual database/map APIs, dependency remediation and production acceptance are not verified. Existing QR-SEC-001/002 remain OPEN. No production deployment or release.

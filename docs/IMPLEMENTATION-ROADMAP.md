@@ -93,3 +93,9 @@ See the canonical [Security Remediation Roadmap](SECURITY-REMEDIATION-ROADMAP.md
 DEPLOY-DOC-001: documented clean main fast-forward, npm ci against both committed lockfiles, actual frontend lint/build, backend test placeholder limitation. Docs reviewed against manifests. No npm install/startup run.
 
 Status: FIXED—UNVERIFIED for runtime/code items until the acceptance tests pass; documentation changes and static checks only verified. Reviewer: automated maintenance. No production execution or destructive operations.
+
+## QR-QA-001A — Fare input validation and first real backend regression gate (2027-01-01)
+
+Verified source `5f4d0b6fa76cf2dab2eefbfcc07394c487987873`: reject absent, nonnumeric, negative and nonfinite route distance/duration before fare calculation and ride creation. Valid zero measurements and the existing tariffs, rounding and persistence fields are unchanged. The offline test harness executes the actual service with explicit synthetic map/model dependencies, never contacting a real Maps API or database. [Backend tests 53029789866](https://github.com/binesheb/QuickRide/actions/runs/53029789866) succeeded on Node 24.24.0: 12 tests passed, zero failed, including 9 invalid-route cases and no synthetic ride creation on rejection. The test entry point is `cd Backend && npm test`; a lightweight read-only CI workflow runs on relevant source changes.
+
+QR-QA-001 remains partially implemented: real authentication/session and route authorization tests, ride state/concurrency, location privacy, socket identity and room authorization, integration with actual database/map APIs, dependency remediation and production acceptance are not verified. Existing QR-SEC-001/002 remain OPEN. No production deployment or release.
