@@ -140,38 +140,25 @@ module.exports.confirmRide = async ({ rideId, captain }) => {
 };
 
 module.exports.startRide = async ({ rideId, otp, captain }) => {
-  if (!rideId || !otp) {
-    throw new Error("Ride id and OTP are required");
+  if (!rideId || typeof otp !== "string" || !/^[0-9]{6}$/.test(otp) || !captain?._id) {
+    throw new Error("Ride id, assigned captain and valid OTP are required");
   }
 
+  // Match ownership, state and OTP in the write itself. Separate checks followed
+  // by an unrestricted update can race a cancellation or another transition.
   const ride = await rideModel
-    .findOne({
-      _id: rideId,
-    })
+    .findOneAndUpdate(
+      { _id: rideId, captain: captain._id, status: "accepted", otp },
+      { status: "ongoing" },
+      { new: true }
+    )
     .populate("user")
     .populate("captain")
     .select("+otp");
 
   if (!ride) {
-    throw new Error("Ride not found");
+    throw new Error("Ride cannot be started");
   }
-
-  if (ride.status !== "accepted") {
-    throw new Error("Ride not accepted");
-  }
-
-  if (ride.otp !== otp) {
-    throw new Error("Invalid OTP");
-  }
-
-  await rideModel.findOneAndUpdate(
-    {
-      _id: rideId,
-    },
-    {
-      status: "ongoing",
-    }
-  );
 
   return ride;
 };
